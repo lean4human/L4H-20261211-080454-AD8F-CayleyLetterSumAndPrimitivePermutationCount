@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $m$, write $[m]=\\{1,\\ldots,m\\}$, with $[0]=\\varnothing$. Let $\\operatorname{Cay}[m]$ be the set of Cayley permutations of length $m$: words $w=w_1\\cdots w_m$ whose image is $[k]$ for some $0\\le k\\le m$.",
+      "id": "cayley-carrier",
+      "lean_fragment": "  let cayleyWords : (m : ℕ) → Finset (Fin m → Fin m) :=\n    fun m => Finset.univ.filter fun w =>\n      ∀ a b : Fin m, a < b →\n        (∃ i : Fin m, w i = b) → ∃ j : Fin m, w j = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{Prim}[m]$ consist of the nonempty Cayley permutations in $\\operatorname{Cay}[m]$ such that $w_i\\ne w_{i+1}$ for every $1\\le i<m$.",
+      "id": "primitive-neighbors",
+      "lean_fragment": "  let primitiveWords : (m : ℕ) → Finset (Fin m → Fin m) :=\n    fun m => (cayleyWords m).filter fun w =>\n      0 < m ∧ ∀ i j : Fin m, i.val + 1 = j.val → w i ≠ w j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the paper's species notation, the derivative $\\operatorname{Prim}'$ adds one new least element to the ordered set of positions, giving $|\\operatorname{Prim}'[n]|=|\\operatorname{Prim}[n+1]|$.",
+      "id": "derivative-count",
+      "lean_fragment": "n * (primitiveWords (n + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first equality in Conjecture 7.4 asks whether, for every integer $n\\ge 1$,\n$$\n\\frac{1}{2}\\bigl|\\operatorname{Prim}'[n]\\bigr|\n=\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$",
+      "id": "positive-length-original-equality",
+      "lean_fragment": "  exact ∀ n : ℕ, 1 ≤ n →\n    n * (primitiveWords (n + 1)).card =\n      2 * Finset.sum (cayleyWords n) (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => (w i).val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute this equality for all such $n$. The equivalent integer identity used in the Lean target is\n$$\nn\\bigl|\\operatorname{Prim}[n+1]\\bigr|\n=\n2\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$",
+      "id": "cleared-equality",
+      "lean_fragment": "    n * (primitiveWords (n + 1)).card =\n      2 * Finset.sum (cayleyWords n) (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => (w i).val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length parameter $n$ ranges over all positive integers. Letters in a Cayley permutation are positive and exhaust an initial segment of the positive integers. The sum ranges over every length-$n$ Cayley permutation and every one of its positions. The fractions in the original equality are ordinary rational quotients.",
+      "id": "definitions-and-assumptions",
+      "lean_fragment": "  exact ∀ n : ℕ, 1 ≤ n →\n    n * (primitiveWords (n + 1)).card =\n      2 * Finset.sum (cayleyWords n) (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => (w i).val + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed80b9e010ee0e37722012367b83988a41523e4e",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the first conjectured equality as a finite counting identity over natural numbers with an exact correspondence to the original rational quotients.",
+      "credit": "Giulio Cerbai, Anders Claesson, Dana C. Ernst and Hannah Golab proposed the two equalities in their journal article. Their earlier species theorem supplies the primitive counting identity used in the counting argument recorded during this import.",
+      "motivation": "Summing the letters across all Cayley permutations of a fixed positive length gives a statistic that the authors connect to counting primitive Cayley permutations with one extra position.",
+      "statement": "For each nonnegative integer $m$, write $[m]=\\{1,\\ldots,m\\}$, with $[0]=\\varnothing$. Let $\\operatorname{Cay}[m]$ be the set of Cayley permutations of length $m$: words $w=w_1\\cdots w_m$ whose image is $[k]$ for some $0\\le k\\le m$. Let $\\operatorname{Prim}[m]$ consist of the nonempty Cayley permutations in $\\operatorname{Cay}[m]$ such that $w_i\\ne w_{i+1}$ for every $1\\le i<m$. In the paper's species notation, the derivative $\\operatorname{Prim}'$ adds one new least element to the ordered set of positions, giving $|\\operatorname{Prim}'[n]|=|\\operatorname{Prim}[n+1]|$.\n\nThe first equality in Conjecture 7.4 asks whether, for every integer $n\\ge 1$,\n$$\n\\frac{1}{2}\\bigl|\\operatorname{Prim}'[n]\\bigr|\n=\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$\n\nProve or refute this equality for all such $n$. The equivalent integer identity used in the Lean target is\n$$\nn\\bigl|\\operatorname{Prim}[n+1]\\bigr|\n=\n2\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$",
+      "title": "Cayley permutation letter sums and primitive permutation counts"
+    },
+    "zh": {
+      "contribution": "将第一项猜想等式写成有限计数命题，用自然数表达并保持与原文有理数除法的精确对应。",
+      "credit": "Giulio Cerbai、Anders Claesson、Dana C. Ernst 和 Hannah Golab 在期刊论文中提出两项等式。录入交接的计数推导使用了四位作者先前证明的组合种定理。",
+      "motivation": "对固定正长度的所有 Cayley 排列汇总字母，原作者将这个统计量与增加一个位置后的原始 Cayley 排列计数联系起来。",
+      "statement": "对每个非负整数 $m$，记 $[m]=\\{1,\\ldots,m\\}$，约定 $[0]=\\varnothing$。设 $\\operatorname{Cay}[m]$ 为所有长度为 $m$ 的 Cayley 排列组成的集合，即像集为某个 $[k]$（$0\\le k\\le m$）的字 $w=w_1\\cdots w_m$。设 $\\operatorname{Prim}[m]$ 为 $\\operatorname{Cay}[m]$ 中满足对每个 $1\\le i<m$ 均有 $w_i\\ne w_{i+1}$ 的非空字组成的集合。在论文的组合种记号中，导数组合种 $\\operatorname{Prim}'$ 在位置全序集上添加一个新的最小元素，因此 $|\\operatorname{Prim}'[n]|=|\\operatorname{Prim}[n+1]|$。\n\n猜想 7.4 的第一项等式询问，对每个整数 $n\\ge 1$，是否均有\n$$\n\\frac{1}{2}\\bigl|\\operatorname{Prim}'[n]\\bigr|\n=\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$\n\n证明或否证该全称等式。Lean 目标采用等价的整数形式\n$$\nn\\bigl|\\operatorname{Prim}[n+1]\\bigr|\n=\n2\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$",
+      "title": "Cayley 排列的字母总和与原始排列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080454-AD8F-CayleyLetterSumAndPrimitivePermutationCount",
+  "review_scope": {
+    "boundary_cases": "The Cayley carrier admits the empty word, while the primitive carrier excludes it. At the first admitted length both cleared sides equal two.",
+    "correspondence": {
+      "conclusion": "Length times the successor-length primitive count equals twice the sum over all letters in all Cayley words of the given length.",
+      "correspondence": "Order-preserving relabelling gives the successor-length count. Clearing the nonzero denominators establishes equivalence in both directions.",
+      "definitions": "Finite position and letter codes give one-based ranks. Downward closure is the initial segment condition and the primitive filter excludes adjacent equal letters and the empty word.",
+      "hypotheses": "The quantified length is a positive integer, represented by a natural number bounded below by one.",
+      "reviewer": "site-review-iWBxyk2GNrdGMq3nRe6yXxnwXYCcSt4I1fevSZFg0-U",
+      "scope": "The journal announces two equalities. The frozen target covers the first, which relates the derivative count to the aggregate letter sum divided by length.",
+      "source_statement": "The first equality of Conjecture Seven dot Four relates the halved derivative count to the letter total divided by the positive word length."
+    },
+    "dependencies": "Mathlib supplies finite sets and natural arithmetic. Sections Two, Three and Seven of the paper define the derivative and the two carriers.",
+    "domains": "Word lengths are natural numbers, and adding one to finite position and letter codes gives the numbering of the paper.",
+    "nonvacuity": "Every positive length has an all-ones word, and an increasing primitive word exists at the successor length.",
+    "preparer": "site-publication-ed80b9e010ee0e37722012367b83988a41523e4e",
+    "reviewer": "site-review-iWBxyk2GNrdGMq3nRe6yXxnwXYCcSt4I1fevSZFg0-U",
+    "source_sha256": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa",
+    "target_digest": "6e0ffdfed72fadd19bb9c52843ad508d9caee4c6fed79e7a824cd3a20c49160a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Cerbai",
+      "Anders Claesson",
+      "Dana C. Ernst",
+      "Hannah Golab"
+    ],
+    "locator": "Section Seven, Conjecture Seven dot Four, first equality, printed page 293, PDF page 27. This is the first of the two equalities explicitly proposed at the end of Section Seven.",
+    "path": "README.md",
+    "prior_credit": "The four authors explicitly conjecture this equality. Their definitions of Cayley permutations, the derivative of a species on ordered sets, and primitive Cayley permutations occur in Sections Two, Three and Seven. Theorem Seven dot Two already establishes the species identity for the derivative of primitive Cayley permutations. The first conjectured equality can be deduced from that identity using reflection of the letters and a cut between the blocks of an ordered set partition.",
+    "revision": "ed80b9e010ee0e37722012367b83988a41523e4e",
+    "sha256": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa"
+  },
+  "source_digest": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa",
+  "sources": {
+    "README.md": {
+      "sha256": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let cayleyWords : (m : ℕ) → Finset (Fin m → Fin m) :=\n    fun m => Finset.univ.filter fun w =>\n      ∀ a b : Fin m, a < b →\n        (∃ i : Fin m, w i = b) → ∃ j : Fin m, w j = a\n  let primitiveWords : (m : ℕ) → Finset (Fin m → Fin m) :=\n    fun m => (cayleyWords m).filter fun w =>\n      0 < m ∧ ∀ i j : Fin m, i.val + 1 = j.val → w i ≠ w j\n  exact ∀ n : ℕ, 1 ≤ n →\n    n * (primitiveWords (n + 1)).card =\n      2 * Finset.sum (cayleyWords n) (fun w =>\n        Finset.sum (Finset.univ : Finset (Fin n)) (fun i => (w i).val + 1))\n",
+    "state": "preparing",
+    "target_digest": "6e0ffdfed72fadd19bb9c52843ad508d9caee4c6fed79e7a824cd3a20c49160a"
+  },
+  "target_id": "proposition"
+}

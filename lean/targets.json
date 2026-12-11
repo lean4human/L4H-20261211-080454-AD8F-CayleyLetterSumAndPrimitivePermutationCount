@@ -24,6 +24,30 @@
           "value": "该等式将增加一个位置后的原始 Cayley 排列计数与给定正长度的全部 Cayley 排列的字母总和联系起来。它对应原论文明确提出的两项猜想等式中的第一项，为形式化验证提供精确的有限计数命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The Cayley carrier admits the empty word, while the primitive carrier excludes it. At the first admitted length both cleared sides equal two.",
+        "correspondence": {
+          "conclusion": "Length times the successor-length primitive count equals twice the sum over all letters in all Cayley words of the given length.",
+          "correspondence": "Order-preserving relabelling gives the successor-length count. Clearing the nonzero denominators establishes equivalence in both directions.",
+          "definitions": "Finite position and letter codes give one-based ranks. Downward closure is the initial segment condition and the primitive filter excludes adjacent equal letters and the empty word.",
+          "hypotheses": "The quantified length is a positive integer, represented by a natural number bounded below by one.",
+          "reviewer": "site-review-iWBxyk2GNrdGMq3nRe6yXxnwXYCcSt4I1fevSZFg0-U",
+          "scope": "The journal announces two equalities. The frozen target covers the first, which relates the derivative count to the aggregate letter sum divided by length.",
+          "source_statement": "The first equality of Conjecture Seven dot Four relates the halved derivative count to the letter total divided by the positive word length."
+        },
+        "dependencies": "Mathlib supplies finite sets and natural arithmetic. Sections Two, Three and Seven of the paper define the derivative and the two carriers.",
+        "domains": "Word lengths are natural numbers, and adding one to finite position and letter codes gives the numbering of the paper.",
+        "evidence": {
+          "audit_sha256": "cc5efc77fc7e85504a58a631e670cd0907e9515d2003427987c8075732d52416",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28dd5cb0327fe74973471246ddbbfca7037472bb232928850e0eaad01ee8042b"
+        },
+        "nonvacuity": "Every positive length has an all-ones word, and an increasing primitive word exists at the successor length.",
+        "preparer": "site-publication-ed80b9e010ee0e37722012367b83988a41523e4e",
+        "reviewer": "site-review-iWBxyk2GNrdGMq3nRe6yXxnwXYCcSt4I1fevSZFg0-U",
+        "source_sha256": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa",
+        "target_digest": "6e0ffdfed72fadd19bb9c52843ad508d9caee4c6fed79e7a824cd3a20c49160a"
+      },
       "source": {
         "authors": [
           "Giulio Cerbai",
@@ -37,7 +61,7 @@
         "revision": "ed80b9e010ee0e37722012367b83988a41523e4e",
         "sha256": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e0ffdfed72fadd19bb9c52843ad508d9caee4c6fed79e7a824cd3a20c49160a"
     }
   }

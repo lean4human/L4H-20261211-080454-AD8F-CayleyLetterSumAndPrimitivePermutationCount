@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080454-AD8F-CayleyLetterSumAndPrimitivePermutationCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $m$, write $[m]=\\{1,\\ldots,m\\}$, with $[0]=\\varnothing$. Let $\\operatorname{Cay}[m]$ be the set of Cayley permutations of length $m$: words $w=w_1\\cdots w_m$ whose image is $[k]$ for some $0\\le k\\le m$. Let $\\operatorname{Prim}[m]$ consist of the nonempty Cayley permutations in $\\operatorname{Cay}[m]$ such that $w_i\\ne w_{i+1}$ for every $1\\le i<m$. In the paper's species notation, the derivative $\\operatorname{Prim}'$ adds one new least element to the ordered set of positions, giving $|\\operatorname{Prim}'[n]|=|\\operatorname{Prim}[n+1]|$.\n\nThe first equality in Conjecture 7.4 asks whether, for every integer $n\\ge 1$,\n$$\n\\frac{1}{2}\\bigl|\\operatorname{Prim}'[n]\\bigr|\n=\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$\n\nProve or refute this equality for all such $n$. The equivalent integer identity used in the Lean target is\n$$\nn\\bigl|\\operatorname{Prim}[n+1]\\bigr|\n=\n2\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$",
+          "title": "Cayley permutation letter sums and primitive permutation counts",
+          "value": "The equality relates the number of primitive Cayley permutations on one additional position to the aggregate of the letters across all Cayley permutations of a given positive length. It isolates the first of the two equalities explicitly conjectured in the cited paper and provides an exact finite counting target for formal verification."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $m$，记 $[m]=\\{1,\\ldots,m\\}$，约定 $[0]=\\varnothing$。设 $\\operatorname{Cay}[m]$ 为所有长度为 $m$ 的 Cayley 排列组成的集合，即像集为某个 $[k]$（$0\\le k\\le m$）的字 $w=w_1\\cdots w_m$。设 $\\operatorname{Prim}[m]$ 为 $\\operatorname{Cay}[m]$ 中满足对每个 $1\\le i<m$ 均有 $w_i\\ne w_{i+1}$ 的非空字组成的集合。在论文的组合种记号中，导数组合种 $\\operatorname{Prim}'$ 在位置全序集上添加一个新的最小元素，因此 $|\\operatorname{Prim}'[n]|=|\\operatorname{Prim}[n+1]|$。\n\n猜想 7.4 的第一项等式询问，对每个整数 $n\\ge 1$，是否均有\n$$\n\\frac{1}{2}\\bigl|\\operatorname{Prim}'[n]\\bigr|\n=\n\\frac{1}{n}\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$\n\n证明或否证该全称等式。Lean 目标采用等价的整数形式\n$$\nn\\bigl|\\operatorname{Prim}[n+1]\\bigr|\n=\n2\\sum_{w\\in\\operatorname{Cay}[n]}\\sum_{i=1}^{n}w_i.\n$$",
+          "title": "Cayley 排列的字母总和与原始排列计数",
+          "value": "该等式将增加一个位置后的原始 Cayley 排列计数与给定正长度的全部 Cayley 排列的字母总和联系起来。它对应原论文明确提出的两项猜想等式中的第一项，为形式化验证提供精确的有限计数命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Cerbai",
+          "Anders Claesson",
+          "Dana C. Ernst",
+          "Hannah Golab"
+        ],
+        "locator": "Section Seven, Conjecture Seven dot Four, first equality, printed page 293, PDF page 27. This is the first of the two equalities explicitly proposed at the end of Section Seven.",
+        "path": "README.md",
+        "prior_credit": "The four authors explicitly conjecture this equality. Their definitions of Cayley permutations, the derivative of a species on ordered sets, and primitive Cayley permutations occur in Sections Two, Three and Seven. Theorem Seven dot Two already establishes the species identity for the derivative of primitive Cayley permutations. The first conjectured equality can be deduced from that identity using reflection of the letters and a cut between the blocks of an ordered set partition.",
+        "revision": "ed80b9e010ee0e37722012367b83988a41523e4e",
+        "sha256": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa"
+      },
+      "state": "preparing",
+      "target_digest": "6e0ffdfed72fadd19bb9c52843ad508d9caee4c6fed79e7a824cd3a20c49160a"
+    }
+  }
 }

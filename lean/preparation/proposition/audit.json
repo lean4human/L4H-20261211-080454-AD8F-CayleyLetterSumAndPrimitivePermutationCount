@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the unique empty function has empty image. At positive length at least one letter occurs.",
+      "clause": "cayley-carrier",
+      "conclusion": "The image of an admitted word is exactly a positive initial segment, with the empty initial segment at length zero.",
+      "definitions": "Adding one turns zero-based letter codes into positive letters and makes the filter equivalent to an initial-segment image.",
+      "dependencies": "The condition uses the finite function space and comparisons. Section Three describes the same word carrier.",
+      "hypotheses": "The carrier bounds both position and letter codes by the word length. Downward closure holds whenever the larger letter occurs.",
+      "nonvacuity": "At each positive length the constant word with all letters equal to one is an admitted Cayley permutation.",
+      "quantifiers": "At each nonnegative length the filter examines every function, every ordered pair of letter codes, and every possible position witness.",
+      "scope_and_credit": "Cerbai, Claesson, Ernst and Golab define the Cayley carrier in Section Three on printed page 278.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity condition excludes the empty word. A word of length one has no adjacent pair.",
+      "clause": "primitive-neighbors",
+      "conclusion": "The predicate selects exactly the nonempty Cayley permutations without flat steps described in Section Seven.",
+      "definitions": "The primitive carrier is a filter of the Cayley carrier. The successor equation picks adjacent positions.",
+      "dependencies": "This filter uses the Cayley carrier and the ordinary order on the position codes.",
+      "hypotheses": "Positive word length is explicit, and every consecutive pair must consist of different letters.",
+      "nonvacuity": "The unique length-one Cayley word qualifies, and increasing words are primitive at all positive lengths.",
+      "quantifiers": "At each length the predicate considers all pairs of positions and applies the inequality precisely when the second follows the first.",
+      "scope_and_credit": "The primitive condition is credited to the definition used by the four authors on printed page 288.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum allowed length the derivative counts primitive words of length two and tests the single adjacency.",
+      "clause": "derivative-count",
+      "conclusion": "The natural cardinality of the successor-length primitive carrier equals the source derivative cardinality.",
+      "definitions": "The species derivative adds a least position. Order-preserving relabelling gives the ordinary length successor.",
+      "dependencies": "The size translation uses the derivative definition on printed page 275 and order-preserving reindexing.",
+      "hypotheses": "The positions form a finite totally ordered set on which the primitive neighbor rule is defined.",
+      "nonvacuity": "An increasing word on each enlarged position set supplies an element of the primitive carrier.",
+      "quantifiers": "For each length the derivative counts primitive structures on an ordered set with exactly one extra position.",
+      "scope_and_credit": "The derivative is defined in Section Two and the primitive structure is defined in Section Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fractions exclude length zero. At length one its unique Cayley word contributes one and the primitive count at length two is two.",
+      "clause": "positive-length-original-equality",
+      "conclusion": "Substituting the derivative cardinality and multiplying by twice the length gives the frozen natural equality.",
+      "definitions": "The left side counts derivative structures and the right side sums positive letter values in one-based ranks.",
+      "dependencies": "The equivalence uses rational arithmetic and the length shift for the derivative. The target assumes no counting theorem.",
+      "hypotheses": "The antecedent is that the length is at least one. Both original rational denominators are then nonzero.",
+      "nonvacuity": "Every admitted length has a Cayley word with at least one position. Length one meets the antecedent.",
+      "quantifiers": "The question quantifies over every positive integer length and sums over every Cayley word and every position at that length.",
+      "scope_and_credit": "The four authors proposed the first equality of Conjecture Seven dot Four on printed page 293.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one both cleared sides equal two. The rational and natural formulations share the same domain.",
+      "clause": "cleared-equality",
+      "conclusion": "The left side is length times primitive cardinality. The right side is twice the aggregate sum of letters.",
+      "definitions": "The cardinality uses the successor length. The summand restores each positive letter value from its finite code.",
+      "dependencies": "Finite sums and natural cardinalities encode the cleared identity. Division by twice the length recovers the rational statement.",
+      "hypotheses": "The positive-length hypothesis permits clearance of the original denominators in both directions.",
+      "nonvacuity": "The all-ones Cayley word contributes a summand with positive letters at every admitted length.",
+      "quantifiers": "The equality is asserted at each positive natural length and the nested sums traverse the full word and position carriers.",
+      "scope_and_credit": "The target is the affirmative first equality. A refutation would prove the negation of this full universal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The general definition includes the empty Cayley word, whose length zero is outside the equality domain.",
+      "clause": "definitions-and-assumptions",
+      "conclusion": "Repeated letters at different positions contribute separate terms, as in the source position sum.",
+      "definitions": "The Cayley filter and the conversion by one encode the positive alphabet and its initial segment condition.",
+      "dependencies": "The function and position spaces supply finiteness. Clearing denominators uses the positive-length bound.",
+      "hypotheses": "The length bound is the sole outer hypothesis. The source quotients are rational and the formal statement clears them.",
+      "nonvacuity": "The single word and position at length one give the first nonempty sum in the stated domain.",
+      "quantifiers": "Every positive length is quantified and every word and position contributes to the outer and inner sums respectively.",
+      "scope_and_credit": "These assumptions unpack the definitions and quantification used by the four authors for the first equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28dd5cb0327fe74973471246ddbbfca7037472bb232928850e0eaad01ee8042b",
+  "repository": "lean4human/L4H-20261211-080454-AD8F-CayleyLetterSumAndPrimitivePermutationCount",
+  "reviewer_operation": "site-review-iWBxyk2GNrdGMq3nRe6yXxnwXYCcSt4I1fevSZFg0-U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal introduces two equalities on printed page 292 and prints them on page 293. The frozen manuscript captures the first in full. Each audit clause checks the original carrier, primitive predicate, derivative size, positive length, full double sum, or denominator clearance. Printed pages 275, 278 and 288 supply the three definitions. The second equality uses a weighted statistic of fixed positions and has its own original scope.",
+  "source_digest": "5825170df62fcee719669cce6d41c52bc4f86080e2092fb686bf50d3cabc3daa",
+  "target_id": "proposition"
+}
